@@ -1,0 +1,8 @@
+# Assets com hash de conteúdo gerados pelo Vite — cache imutável de 1 ano
+Options -Indexes
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs|css|woff2?|avif|webp|png|jpe?g|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
