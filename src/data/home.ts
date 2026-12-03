@@ -64,7 +64,7 @@ export interface InternalPageData {
 }
 
 const RAW_SITE_URL =
-  import.meta.env.VITE_SITE_URL || 'https://www.itacareecoresort.com.br';
+  import.meta.env.VITE_SITE_URL || 'https://itacareecoresort.com.br';
 
 export const SITE_URL = RAW_SITE_URL.startsWith('http://')
   ? `https://${RAW_SITE_URL.slice('http://'.length)}`

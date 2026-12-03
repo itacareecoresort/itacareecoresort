@@ -24,7 +24,10 @@ AddDefaultCharset UTF-8
   RewriteEngine On
   RewriteBase /
 
-  # 1. Garantir HTTPS obrigatório (compatível com SSL da Hostinger e Cloudflare/proxy)
+  # 1. Garantir HTTPS obrigatório e domínio canônico sem www (https://itacareecoresort.com.br)
+  RewriteCond %{HTTP_HOST} ^www\.itacareecoresort\.com\.br$ [NC]
+  RewriteRule ^ https://itacareecoresort.com.br%{REQUEST_URI} [R=301,L]
+
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

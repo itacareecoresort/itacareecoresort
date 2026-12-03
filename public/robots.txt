@@ -28,6 +28,6 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://www.itacareecoresort.com.br/sitemap.xml
+Sitemap: https://itacareecoresort.com.br/sitemap.xml
 # Contexto estruturado para modelos de linguagem (LLMs):
-# https://www.itacareecoresort.com.br/llms.txt
+# https://itacareecoresort.com.br/llms.txt
