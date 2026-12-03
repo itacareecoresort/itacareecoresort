@@ -1,0 +1,1451 @@
+.page {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* =====================================================================
+   1. HERO FULL-BLEED COM TROCA CINEMATOGRÁFICA DE IMAGENS (y = 0)
+   ===================================================================== */
+.heroSection {
+  position: relative;
+  min-height: min(78dvh, 46rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #142117;
+  color: var(--color-cream);
+  overflow: hidden;
+}
+
+.heroBgLayer {
+  position: absolute;
+  inset: -6% 0 -6% 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.heroPhotoSlide {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.heroPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: saturate(0.95) contrast(1.03);
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(13, 22, 16, 0.56) 0%,
+      rgba(13, 22, 16, 0.14) 36%,
+      rgba(13, 22, 16, 0.42) 68%,
+      rgba(13, 22, 16, 0.84) 100%
+    ),
+    radial-gradient(
+      ellipse 85% 65% at 18% 85%,
+      rgba(12, 20, 15, 0.5) 0%,
+      transparent 70%
+    );
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(6.25rem, 11vw, 8.5rem) 1.25rem clamp(4.75rem, 8vw, 7.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(78dvh, 46rem);
+  gap: 2.25rem;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(246, 241, 233, 0.78);
+}
+
+.breadcrumbLink {
+  color: rgba(246, 241, 233, 0.8);
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: #f6f1e9;
+}
+
+.breadcrumbCurrent {
+  color: #f6f1e9;
+  font-weight: 500;
+}
+
+.heroTitleBlock {
+  max-width: 48rem;
+}
+
+.heroHeadline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 8.4vw, 4.95rem);
+  font-weight: 400;
+  line-height: 1.01;
+  letter-spacing: -0.022em;
+  color: #f6f1e9;
+  margin: 0 0 1.15rem;
+  text-shadow: 0 12px 36px rgba(10, 16, 12, 0.34);
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.heroSubtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: rgba(246, 241, 233, 0.88);
+  max-width: 36rem;
+  margin: 0;
+}
+
+/* =====================================================================
+   2. CONTINUUM DE PAPEL ARTESANAL (#F3ECE1) — ATELIÊ DAS SUÍTES
+   ===================================================================== */
+.paperContinuum {
+  position: relative;
+  background-color: var(--color-paper);
+}
+
+.paperBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paperNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseAcom'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseAcom)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.atelierSection {
+  position: relative;
+  z-index: 10;
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.suiteStack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 9vw, 8.5rem);
+}
+
+.suiteRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 5.25rem);
+  align-items: center;
+  scroll-margin-top: 7.5rem;
+}
+
+.suiteMediaColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: 100%;
+}
+
+/* Arquitetura Double-Bezel orgânica em papel velino */
+.doubleBezelOuter {
+  padding: 0.55rem;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 246, 0.78) 0%,
+    rgba(229, 217, 198, 0.54) 100%
+  );
+  box-shadow:
+    0 34px 70px -36px rgba(24, 30, 22, 0.34),
+    0 8px 20px -10px rgba(64, 48, 32, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  will-change: transform;
+}
+
+.doubleBezelInner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 19px;
+  aspect-ratio: 4 / 3;
+  background-color: #1b281c;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.doubleBezelInner:active {
+  cursor: grabbing;
+}
+
+.stageParallaxInner {
+  position: absolute;
+  inset: -4% 0 -4% 0;
+  will-change: transform;
+}
+
+.stageSlide {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.stageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sunlightVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 420ms ease;
+}
+
+.doubleBezelInner:hover .sunlightVeil {
+  opacity: 1;
+}
+
+.stageControlsBar {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.stageArrowGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.stageIconBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(21, 34, 25, 0.62);
+  color: #f6f1e9;
+  cursor: pointer;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stageIconBtn:hover {
+  background-color: rgba(21, 34, 25, 0.88);
+  transform: scale(1.06);
+}
+
+.stageIconBtn:active {
+  transform: scale(0.95);
+}
+
+/* Trilho de 5 miniaturas táteis */
+.thumbRail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.thumbBtn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  background-color: #202c22;
+  cursor: pointer;
+  opacity: 0.62;
+  transition:
+    opacity 240ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumbBtn:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+.thumbBtnActive {
+  opacity: 1;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.thumbActiveRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2.5px #997c43;
+  pointer-events: none;
+}
+
+/* Coluna editorial da suíte */
+.suiteCopyColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.suiteTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.45rem, 3.8vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #1f251d;
+  margin: 0 0 1.35rem;
+}
+
+.suiteDescription {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.78;
+  color: #4f4840;
+  max-width: 48ch;
+  margin: 0 0 2rem;
+}
+
+.specList {
+  width: 100%;
+  margin: 0 0 2.25rem;
+  border-top: 1px solid rgba(143, 106, 72, 0.22);
+}
+
+.specRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid rgba(143, 106, 72, 0.22);
+}
+
+.specLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #7c674e;
+}
+
+.specValue {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #23201c;
+  margin: 0;
+}
+
+.suiteCtaWrap {
+  display: block;
+  width: 100%;
+}
+
+/* Botão Button-in-Button premium — largura total na zona do polegar no celular */
+.buttonInButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  gap: 0.95rem;
+  padding: 0.45rem 0.45rem 0.45rem 1.55rem;
+  border-radius: 9999px;
+  background-color: #1c2b20;
+  color: #f6f1e9;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 18px 36px -18px rgba(21, 34, 25, 0.62);
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.buttonInButton:hover {
+  background-color: #7a5134;
+  box-shadow: 0 22px 42px -16px rgba(122, 81, 52, 0.56);
+}
+
+.buttonInButtonCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  background-color: rgba(246, 241, 233, 0.14);
+  color: #f6f1e9;
+  transition:
+    background-color 260ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.buttonInButton:hover .buttonInButtonCircle {
+  background-color: rgba(246, 241, 233, 0.24);
+  transform: scale(1.06);
+}
+
+/* =====================================================================
+   3. COMPARADOR INTERATIVO DAS SUÍTES (Papel #F3ECE1)
+   ===================================================================== */
+.compareSection {
+  position: relative;
+  z-index: 10;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(5.5rem, 9vw, 8.5rem);
+}
+
+.compareHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  justify-content: space-between;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.compareHeaderCopy {
+  max-width: 38rem;
+}
+
+.sectionHeading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #1f251d;
+  margin: 0 0 0.85rem;
+}
+
+.sectionLead {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: #554e45;
+  margin: 0;
+}
+
+.segmentedBarLight {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  padding: 0.32rem;
+  border-radius: 9999px;
+  background-color: rgba(214, 200, 179, 0.44);
+}
+
+.segmentedBarLight::-webkit-scrollbar {
+  display: none;
+}
+
+.segmentedItemLight {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0.58rem 1.05rem;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #574e43;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.segmentedItemLightActive {
+  color: #f6f1e9;
+}
+
+.segmentedThumbLight {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #1c2b20;
+  box-shadow: 0 10px 22px -12px rgba(21, 34, 25, 0.55);
+}
+
+.compareBezelOuter {
+  padding: 0.5rem;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 246, 0.72) 0%,
+    rgba(227, 214, 194, 0.45) 100%
+  );
+  box-shadow:
+    0 26px 56px -34px rgba(24, 30, 22, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.compareBezelInner {
+  border-radius: 19px;
+  background-color: rgba(250, 246, 238, 0.88);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.compareGridHeader {
+  display: none;
+}
+
+.compareGridRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid rgba(143, 106, 72, 0.2);
+  transition: background-color 220ms ease;
+}
+
+.compareGridRow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.25rem;
+}
+
+.compareRowLabel {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a644b;
+}
+
+.compareCell {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #23201c;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  transition:
+    opacity 280ms ease,
+    background-color 280ms ease;
+}
+
+.compareCellHighlighted {
+  background-color: rgba(153, 124, 67, 0.12);
+}
+
+.compareMuted {
+  opacity: 0.36;
+}
+
+.compareMobileTag {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a7358;
+  margin-bottom: 0.2rem;
+}
+
+/* =====================================================================
+   4. GALERIA DINÂMICA IMERSIVA — FOTOGRAFIA PROTAGONISTA (Floresta #152219)
+   ===================================================================== */
+.gallerySection {
+  position: relative;
+  background-color: #152219;
+  color: var(--color-cream);
+  padding-top: clamp(6.5rem, 10vw, 9.5rem);
+  padding-bottom: clamp(5rem, 8vw, 7.5rem);
+  overflow: hidden;
+  scroll-margin-top: 3rem;
+}
+
+.galleryGlowTop {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(56rem, 92vw);
+  height: 26rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(153, 124, 67, 0.14) 0%,
+    rgba(153, 124, 67, 0.03) 50%,
+    transparent 74%
+  );
+}
+
+.galleryHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.galleryHeaderCopy {
+  max-width: 42rem;
+}
+
+.galleryHeading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #f6f1e9;
+  margin: 0 0 0.9rem;
+}
+
+.galleryLead {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: rgba(246, 241, 233, 0.78);
+  margin: 0;
+}
+
+.galleryToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.segmentedBarDark,
+.viewModeSwitch {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.segmentedBarDark::-webkit-scrollbar,
+.viewModeSwitch::-webkit-scrollbar {
+  display: none;
+}
+
+.segmentedItemDark,
+.viewModeBtn {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0.56rem 1rem;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(246, 241, 233, 0.74);
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.segmentedItemDarkActive,
+.viewModeBtnActive {
+  color: #152219;
+}
+
+.segmentedItemDark:not(.segmentedItemDarkActive):hover,
+.viewModeBtn:not(.viewModeBtnActive):hover {
+  color: #f6f1e9;
+}
+
+.segmentedThumbDark {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #f3ece1;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+.filterCount {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+/* Mosaico Bento Assimétrico — fotografia pura sem textos */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.bentoTile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.42rem;
+  border-radius: 22px;
+  border: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  text-align: left;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 26px 54px -28px rgba(4, 9, 6, 0.7);
+  transition:
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 420ms ease;
+}
+
+.bentoTile:hover {
+  box-shadow: 0 34px 68px -26px rgba(4, 9, 6, 0.85);
+}
+
+.bentoInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #1c2b20;
+}
+
+.bentoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bentoTile:hover .bentoImg,
+.filmstripCard:hover .bentoImg {
+  transform: scale(1.052);
+}
+
+.tileSunlightVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 380ms ease;
+}
+
+.bentoTile:hover .tileSunlightVeil {
+  opacity: 1;
+}
+
+/* Ícone mínimo de expandir visível somente no hover (foto 100% livre em repouso) */
+.bentoHoverExpand {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 9999px;
+  background-color: rgba(21, 34, 25, 0.62);
+  color: #f6f1e9;
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.bentoTile:hover .bentoHoverExpand,
+.bentoTile:focus-visible .bentoHoverExpand,
+.filmstripCard:hover .bentoHoverExpand,
+.filmstripCard:focus-visible .bentoHoverExpand {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bentoTile:hover .bentoHoverExpand:hover,
+.filmstripCard:hover .bentoHoverExpand:hover {
+  background-color: #997c43;
+}
+
+/* Modo 2: Trilho Panorâmico Horizontal — fotografia pura */
+.filmstripWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.filmstripTrack {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.filmstripTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.filmstripCard {
+  flex: 0 0 min(86vw, 42rem);
+  scroll-snap-align: start;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.filmstripBezel {
+  padding: 0.45rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  box-shadow: 0 28px 58px -28px rgba(4, 9, 6, 0.72);
+}
+
+.filmstripPhotoWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+  aspect-ratio: 16 / 10.5;
+  background-color: #1c2b20;
+}
+
+.filmstripControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.filmstripProgressTrack {
+  flex: 1;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: rgba(246, 241, 233, 0.14);
+  overflow: hidden;
+}
+
+.filmstripProgressFill {
+  width: 100%;
+  height: 100%;
+  background-color: #edd5a3;
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filmstripArrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filmstripArrowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f6f1e9;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    transform 240ms ease;
+}
+
+.filmstripArrowBtn:hover {
+  background-color: #997c43;
+  transform: scale(1.05);
+}
+
+/* =====================================================================
+   5. ENCERRAMENTO SERENO & LINKS RELACIONADOS (Funde-se ao Footer #152219)
+   ===================================================================== */
+.closingSection {
+  position: relative;
+  background: linear-gradient(180deg, #152219 0%, #152219 100%);
+  color: var(--color-cream);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.closingGlow {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(44rem, 90vw);
+  height: 20rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(153, 124, 67, 0.16) 0%,
+    transparent 72%
+  );
+}
+
+.closingInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.closingHeadline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 3.8vw, 3.45rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #f6f1e9;
+  margin: 0 0 1rem;
+}
+
+.closingBody {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: rgba(246, 241, 233, 0.78);
+  margin: 0 0 2rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.relatedItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  transition: background-color 240ms ease;
+}
+
+.relatedItem:hover {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.relatedTitle {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #f6f1e9;
+  line-height: 1.15;
+}
+
+.relatedNote {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(246, 241, 233, 0.62);
+  margin-top: 0.2rem;
+}
+
+/* =====================================================================
+   6. LIGHTBOX IMERSIVO EM TELA CHEIA (Sem bordas duras)
+   ===================================================================== */
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(11, 18, 13, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.lightboxShell {
+  width: 100%;
+  max-width: 76rem;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lightboxTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lightboxMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.lightboxSuiteName {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  color: #f6f1e9;
+}
+
+.lightboxCounter {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #edd5a3;
+}
+
+.lightboxTopActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lightboxReserveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background-color: #8a5a36;
+  color: #f6f1e9;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 240ms ease;
+}
+
+.lightboxReserveLink:hover {
+  background-color: #997c43;
+}
+
+.lightboxCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f6f1e9;
+  cursor: pointer;
+  transition: background-color 220ms ease;
+}
+
+.lightboxCloseBtn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lightboxStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.lightboxViewport {
+  position: relative;
+  width: 100%;
+  height: min(68dvh, 44rem);
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #0e1711;
+}
+
+.lightboxImgFrame {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.lightboxImgFrame:active {
+  cursor: grabbing;
+}
+
+.lightboxImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lightboxNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(21, 34, 25, 0.72);
+  color: #f6f1e9;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    transform 240ms ease;
+}
+
+.lightboxNavBtn:hover {
+  background-color: #997c43;
+}
+
+.lightboxNavPrev {
+  left: 0.85rem;
+}
+
+.lightboxNavNext {
+  right: 0.85rem;
+}
+
+.lightboxFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightboxThumbStrip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.2rem;
+  scrollbar-width: none;
+}
+
+.lightboxThumbStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.lightboxThumbBtn {
+  position: relative;
+  flex: 0 0 4.4rem;
+  height: 3rem;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background-color: #1c2b20;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 220ms ease;
+}
+
+.lightboxThumbBtn:hover,
+.lightboxThumbBtnActive {
+  opacity: 1;
+}
+
+.lightboxThumbRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px #edd5a3;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   RESPONSIVIDADE PROGRESSIVA
+   ===================================================================== */
+@media (min-width: 640px) {
+  .container,
+  .heroContainer {
+    padding-inline: 2rem;
+  }
+
+  .doubleBezelInner {
+    aspect-ratio: 16 / 10.6;
+  }
+
+  .suiteCtaWrap {
+    display: inline-block;
+    width: auto;
+  }
+
+  .buttonInButton {
+    width: auto;
+    justify-content: center;
+  }
+
+  .specRow {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .specValue {
+    text-align: right;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heroSection,
+  .heroContainer {
+    min-height: min(92dvh, 58rem);
+  }
+
+  .heroHeadline {
+    font-size: clamp(2.85rem, 5.2vw, 4.95rem);
+  }
+  .bentoGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 13.5rem;
+    grid-auto-flow: dense;
+    gap: 1.25rem;
+  }
+
+  .bentoTile {
+    aspect-ratio: auto;
+  }
+
+  .bentoHero {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+
+  .bentoTall {
+    grid-column: span 5;
+    grid-row: span 2;
+  }
+
+  .bentoWide {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+
+  .bentoHalf {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+
+  .bentoStandard {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+
+  .compareGridHeader {
+    display: grid;
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 4.4fr) minmax(0, 4.4fr);
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(143, 106, 72, 0.24);
+  }
+
+  .compareColLabel {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: #826d54;
+    align-self: end;
+  }
+
+  .compareSuiteHeading {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #1f251d;
+    padding-inline: 0.75rem;
+    transition: opacity 260ms ease;
+  }
+
+  .compareGridRow {
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 4.4fr) minmax(0, 4.4fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .compareMobileTag {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container,
+  .heroContainer {
+    padding-inline: 3rem;
+  }
+
+  /* Proporção idêntica (6.8fr para a mídia) tanto na Deluxe quanto na Master */
+  .suiteRow {
+    grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr);
+  }
+
+  .suiteRowReversed {
+    grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  }
+
+  .suiteRowReversed .suiteMediaColumn {
+    order: 2;
+  }
+
+  .suiteRowReversed .suiteCopyColumn {
+    order: 1;
+  }
+
+  .compareHeader {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .galleryToolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .bentoGrid {
+    grid-auto-rows: 15rem;
+  }
+
+  .bentoStandard {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+}
+
+@media (hover: none) {
+  .bentoHoverExpand {
+    opacity: 0.84;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBgLayer,
+  .heroPhotoSlide,
+  .lineInner,
+  .doubleBezelOuter,
+  .stageParallaxInner,
+  .stageSlide {
+    will-change: auto;
+  }
+}

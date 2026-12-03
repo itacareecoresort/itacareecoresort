@@ -1,0 +1,44 @@
+# Itacaré Eco Resort
+
+> Resort ecológico localizado em uma reserva particular de Mata Atlântica com acesso direto à preservada Praia de São José, em Itacaré, no sul da Bahia, Brasil.
+
+## Identidade e Localização
+
+- **Nome oficial:** Itacaré Eco Resort
+- **Endereço:** Rodovia BA-001, Km 64 Condomínio Villa de São José, Itacaré - BA, 45530-000
+- **Site oficial:** https://www.itacareecoresort.com.br/
+- **Mapa (Google Maps):** https://maps.app.goo.gl/MZwgbgAkbRPr4pjr9
+- **Reservas diretas (Omnibees):** https://book.omnibees.com/hotelresults?q=8187&lang=pt-BR&version=3&CheckIn=&CheckOut=&NRooms=1&ad=2&ch=0&ag=&Code=
+- **Telefones:** +55 (73) 3251-3133 (WhatsApp) | +55 (73) 3251-3366 (WhatsApp) | +55 (73) 3251-3493 (Telefone)
+- **E-mails:** reservas@itacareecoresort.com.br | recepcao@itacareecoresort.com.br
+
+## Páginas Principais
+
+- [Página Inicial](https://www.itacareecoresort.com.br/): Apresentação do resort, nossa história, localização na Praia de São José, acomodações, experiências e gastronomia.
+- [O Resort](https://www.itacareecoresort.com.br/o-resort): Reserva natural privativa de Mata Atlântica, arquitetura integrada à paisagem e bem-estar.
+- [Acomodações](https://www.itacareecoresort.com.br/acomodacoes): Detalhes das categorias Suíte Deluxe (36 m²) e Suíte Master (45 m²), metragens, vistas e comodidades.
+- [Experiências](https://www.itacareecoresort.com.br/experiencias): Visão geral dos 10 espaços de lazer e bem-estar do resort — Academia (`/experiencias/academia`), Brinquedoteca (`/experiencias/brinquedoteca`), Copa Baby (`/experiencias/copa-baby`), Deck - Caiaque e Stand up paddle (`/experiencias/deck-caiaque-stand-up-paddle`), Piscina (`/experiencias/piscina`), Playground (`/experiencias/playground`), Recepção (`/experiencias/recepcao`), Salão Azul (`/experiencias/salao-azul`), Salão de Jogos (`/experiencias/salao-de-jogos`) e Spa (`/experiencias/spa`).
+- [Gastronomia](https://www.itacareecoresort.com.br/gastronomia): Restaurante de cozinha autoral baiana com pescados frescos, produtores locais e jantares ao ar livre.
+- [Dúvidas Frequentes](https://www.itacareecoresort.com.br/duvidas-frequentes): Orientações sobre reservas, acomodações e estadia no Itacaré Eco Resort.
+
+## Acomodações
+
+### Suíte Deluxe
+- **Metragem:** 36 m²
+- **Perfil:** Ideal para famílias que viajam com crianças.
+- **Localização:** Privilegiada, próxima às principais áreas do resort.
+- **Vista e destaque:** Varanda com rede e agradável vista para os jardins e o manguezal.
+
+### Suíte Master
+- **Metragem:** 45 m²
+- **Perfil:** Hospedagem diferenciada unindo conveniência e privacidade.
+- **Localização:** A apenas 50 metros da área central do resort.
+- **Vista e destaque:** Varanda com rede e vista parcial para o mar e a Mata Atlântica.
+
+## Canais Oficiais
+
+- **Instagram:** https://www.instagram.com/itacareecoresort/
+- **Facebook:** https://www.facebook.com/itacareecoresort/
+- **Sitemap XML:** https://www.itacareecoresort.com.br/sitemap.xml
+
+_Última atualização: 2026-12-02_

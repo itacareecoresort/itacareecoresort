@@ -1,0 +1,453 @@
+.page {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+/* =====================================================================
+   COROA SUPERIOR BOTÂNICA (garante contraste perfeito na navbar no topo)
+   ===================================================================== */
+.navCrown {
+  position: relative;
+  background: linear-gradient(180deg, #152219 0%, #1c2b20 100%);
+  padding-top: clamp(6.5rem, 9vw, 8.25rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+.navCrownGlow {
+  position: absolute;
+  top: -40%;
+  right: 8%;
+  width: 34rem;
+  height: 22rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(153, 124, 67, 0.16) 0%,
+    rgba(153, 124, 67, 0.03) 55%,
+    transparent 74%
+  );
+}
+
+.navCrownInner {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(246, 241, 233, 0.72);
+}
+
+.breadcrumbLink {
+  color: rgba(246, 241, 233, 0.76);
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: #f6f1e9;
+}
+
+.breadcrumbCurrent {
+  color: #f6f1e9;
+  font-weight: 500;
+}
+
+/* =====================================================================
+   SEÇÃO PRINCIPAL DE FAQ (INSPIRADA DIRETAMENTE NA REFERÊNCIA)
+   ===================================================================== */
+.faqSection {
+  position: relative;
+  background-color: var(--color-paper);
+  padding-top: clamp(3rem, 5.5vw, 5.25rem);
+  padding-bottom: clamp(4.5rem, 7.5vw, 7rem);
+}
+
+.paperBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paperNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseFaq'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseFaq)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Cabeçalho editorial: título monumental à esquerda + micro-intro à direita */
+.faqHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.faqEyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  margin: 0 0 1rem;
+}
+
+.faqHeadline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 8.2vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.01;
+  letter-spacing: -0.02em;
+  color: #242921;
+  margin: 0;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.headlineItalic {
+  font-style: italic;
+  color: #535d49;
+}
+
+.faqHeaderAside {
+  max-width: 22rem;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #575047;
+  margin: 0;
+}
+
+/* Grade 2 colunas assimétrica: Foto IMG_3702 + citação à esquerda | Acordeão à direita */
+.faqSplitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.leftVisualColumn {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.featuredPhotoFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 16 / 11;
+  background-color: #1b281c;
+  box-shadow:
+    0 30px 60px -32px rgba(20, 28, 20, 0.36),
+    0 6px 16px -8px rgba(35, 32, 28, 0.12);
+}
+
+.featuredPhotoParallax {
+  position: absolute;
+  inset: -6% 0 -6% 0;
+  will-change: transform;
+}
+
+.featuredPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featuredPhotoFrame:hover .featuredPhotoImg {
+  transform: scale(1.03);
+}
+
+.sunbeamVeil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 420ms ease;
+}
+
+.featuredPhotoFrame:hover .sunbeamVeil {
+  opacity: 1;
+}
+
+.pullQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+  line-height: 1.38;
+  color: #464e3e;
+  max-width: 24rem;
+  margin: 0;
+}
+
+/* =====================================================================
+   ACORDEÃO MINIMALISTA COM SETA CIRCULAR GIRATÓRIA (↓ / ↑)
+   ===================================================================== */
+.accordionList {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordionItem {
+  border-bottom: 1px solid rgba(143, 106, 72, 0.28);
+}
+
+.accordionTrigger {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.35rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #242921;
+  transition: color 240ms ease;
+}
+
+.accordionTrigger:hover {
+  color: var(--color-cocoa);
+}
+
+.accordionQuestion {
+  font-family: var(--font-sans);
+  font-size: clamp(0.94rem, 1.12vw, 1.04rem);
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.005em;
+}
+
+.accordionArrowCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(92, 82, 66, 0.34);
+  background-color: transparent;
+  color: #3f3b33;
+  flex-shrink: 0;
+  transition:
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordionTrigger:hover .accordionArrowCircle,
+.accordionItemOpen .accordionArrowCircle {
+  background-color: #1c2b20;
+  border-color: #1c2b20;
+  color: #f6f1e9;
+}
+
+.accordionContentWrap {
+  overflow: hidden;
+}
+
+.accordionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  padding-bottom: 1.65rem;
+  max-width: 44rem;
+}
+
+.accordionAnswer {
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 0.96vw, 0.94rem);
+  font-weight: 400;
+  line-height: 1.76;
+  color: #565047;
+  margin: 0;
+}
+
+.accordionOrderedList {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style-type: decimal;
+}
+
+.accordionOrderedItem {
+  font-family: var(--font-sans);
+  font-size: clamp(0.85rem, 0.95vw, 0.93rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #565047;
+  padding-left: 0.25rem;
+}
+
+.accordionOrderedItem::marker {
+  color: var(--color-ochre);
+  font-weight: 500;
+}
+
+/* =====================================================================
+   BANNER ATMOSFÉRICO INFERIOR COM PEQUENO TÍTULO CENTRALIZADO
+   ===================================================================== */
+.closingBannerSection {
+  position: relative;
+  min-height: clamp(18rem, 34vw, 31rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #152219;
+  color: var(--color-cream);
+  overflow: hidden;
+}
+
+.closingBgWrap {
+  position: absolute;
+  inset: -8% 0 -8% 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.closingBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88) contrast(1.04);
+}
+
+.closingScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 52%,
+      rgba(13, 22, 16, 0.56) 0%,
+      rgba(16, 27, 19, 0.68) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(21, 34, 25, 0.28) 0%,
+      transparent 30%,
+      rgba(21, 34, 25, 0.96) 100%
+    );
+}
+
+.closingContent {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 8vw, 7rem) 1.5rem clamp(3.75rem, 6.5vw, 5.25rem);
+  text-align: center;
+}
+
+.closingTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.9vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: #f6f1e9;
+  margin: 0;
+  text-shadow: 0 10px 30px rgba(10, 18, 13, 0.45);
+}
+
+.closingTitleItalic {
+  font-style: italic;
+  color: #edd5a3;
+}
+
+@media (min-width: 640px) {
+  .navCrownInner,
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navCrownInner,
+  .container {
+    padding-inline: 3rem;
+  }
+
+  .faqHeader {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .faqHeaderAside {
+    text-align: right;
+  }
+
+  .faqSplitGrid {
+    grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+    gap: clamp(3rem, 5.5vw, 6rem);
+  }
+
+  .leftVisualColumn {
+    position: sticky;
+    top: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .featuredPhotoParallax,
+  .closingBgWrap {
+    will-change: auto;
+  }
+}

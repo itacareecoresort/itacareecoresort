@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <g stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main botanical branch -->
+    <path d="M405 15 C340 85, 275 155, 195 255 C155 305, 118 355, 86 402" />
+    <!-- Upper large leaf -->
+    <path d="M292 138 C242 96, 178 92, 134 118 C176 146, 236 164, 292 138 Z" />
+    <path d="M292 138 C244 128, 196 122, 146 118" />
+    <path d="M242 128 C228 115, 214 108, 200 105" />
+    <path d="M214 124 C200 135, 186 140, 172 140" />
+    <!-- Right sweeping palm/tropical frond -->
+    <path d="M330 96 C362 148, 386 212, 378 274 C344 236, 314 176, 330 96 Z" />
+    <path d="M330 96 C352 158, 366 208, 374 260" />
+    <path d="M348 148 C362 152, 372 162, 376 174" />
+    <path d="M356 184 C340 192, 332 204, 330 218" />
+    <!-- Mid left leaf -->
+    <path d="M225 218 C164 196, 98 206, 52 246 C106 266, 174 264, 225 218 Z" />
+    <path d="M225 218 C174 226, 122 234, 68 244" />
+    <path d="M178 226 C162 214, 146 210, 130 210" />
+    <path d="M148 232 C136 244, 122 252, 106 254" />
+    <!-- Lower cocoa-pod silhouette outline -->
+    <path d="M238 204 C288 226, 326 276, 312 336 C272 328, 232 288, 224 232 C222 218, 228 208, 238 204 Z" />
+    <path d="M240 208 C264 248, 286 286, 308 332" />
+    <path d="M248 208 C280 236, 302 276, 312 326" />
+    <path d="M234 218 C246 258, 266 294, 302 332" />
+    <!-- Lower delicate leaf -->
+    <path d="M168 292 C120 296, 78 322, 54 360 C100 364, 146 344, 168 292 Z" />
+    <path d="M168 292 C132 316, 98 336, 66 354" />
+    <!-- Fine botanical buds -->
+    <circle cx="268" cy="176" r="3.5" />
+    <circle cx="282" cy="164" r="2.2" />
+    <circle cx="196" cy="264" r="3" />
+  </g>
+</svg>

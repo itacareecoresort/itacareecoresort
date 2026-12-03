@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" fill="none">
+  <defs>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#3A4929" />
+      <stop offset="55%" stop-color="#222C18" />
+      <stop offset="100%" stop-color="#13190E" />
+    </linearGradient>
+    <linearGradient id="leafHighlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#536639" />
+      <stop offset="60%" stop-color="#29351D" />
+      <stop offset="100%" stop-color="#151C0F" />
+    </linearGradient>
+  </defs>
+  <g>
+    <!-- Left sweeping foreground tropical leaf -->
+    <path d="M188 228 C148 168, 92 128, 12 104 C56 148, 112 184, 152 228 Z" fill="url(#leafDark)" />
+    <path d="M174 228 C126 178, 72 152, 2 146 C54 176, 106 200, 134 228 Z" fill="#182012" opacity="0.92" />
+    <!-- Center upright sunlit tropical palm/bromeliad blades -->
+    <path d="M214 228 C196 154, 174 88, 146 28 C192 78, 222 144, 242 228 Z" fill="url(#leafHighlight)" />
+    <path d="M236 228 C236 146, 246 72, 276 16 C272 86, 268 154, 272 228 Z" fill="url(#leafDark)" />
+    <!-- Right arching foreground leaves -->
+    <path d="M262 228 C294 156, 336 96, 404 54 C358 112, 324 166, 298 228 Z" fill="url(#leafHighlight)" />
+    <path d="M286 228 C332 172, 386 134, 452 114 C396 156, 354 190, 326 228 Z" fill="url(#leafDark)" />
+    <path d="M196 228 C192 176, 206 124, 226 78 C222 132, 222 178, 228 228 Z" fill="#1A2313" opacity="0.88" />
+  </g>
+</svg>

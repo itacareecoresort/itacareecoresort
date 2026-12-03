@@ -1,0 +1,19 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+*.log
+
+# Bancos de mídia brutos e arquivos temporários locais (já otimizados em src/assets e public/)
+Experiências/
+Gastronomia/
+suites/
+Assinatura Visual - Itacaré Eco Resort.png
+Descubra-a-beleza-do-Itacare-Eco-Resort-*.mp4
+IMG_*.JPG
+Layer-3.jpg
+zC1lDdB.jpeg
+especifica_o_t_cnica_itacar_eco_resort*.md

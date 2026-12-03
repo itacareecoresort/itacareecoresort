@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <g fill="#22291A">
+    <!-- Main curving coconut palm stem sweeping downward-left -->
+    <path
+      d="M368 -16 C302 22, 224 72, 146 138 C114 166, 86 196, 62 228"
+      stroke="#232B1B"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+    <!-- Left-hanging delicate palm leaflets -->
+    <path d="M294 28 C236 32, 174 52, 118 82 C164 62, 226 48, 288 40 Z" opacity="0.9" />
+    <path d="M270 44 C208 58, 148 86, 92 124 C144 96, 204 72, 264 56 Z" opacity="0.92" />
+    <path d="M244 62 C182 86, 126 122, 74 168 C122 132, 180 98, 238 74 Z" opacity="0.94" />
+    <path d="M218 80 C162 114, 110 156, 66 208 C110 166, 162 126, 212 92 Z" opacity="0.92" />
+    <path d="M192 100 C146 142, 104 190, 72 246 C108 198, 148 152, 188 112 Z" opacity="0.88" />
+    <path d="M168 122 C132 168, 102 218, 84 274 C108 224, 138 176, 166 134 Z" opacity="0.82" />
+    <path d="M144 146 C120 192, 104 240, 98 292 C112 244, 128 198, 146 158 Z" opacity="0.75" />
+
+    <!-- Upper-side palm leaflets fanning gently -->
+    <path d="M312 18 C264 -2, 206 -6, 150 6 C204 2, 258 10, 304 28 Z" opacity="0.82" />
+    <path d="M280 38 C224 22, 166 24, 110 44 C164 34, 222 34, 274 48 Z" opacity="0.85" />
+    <path d="M250 56 C194 46, 138 56, 86 82 C138 64, 192 58, 244 66 Z" opacity="0.84" />
+    <path d="M220 76 C168 74, 118 90, 72 122 C118 98, 166 86, 214 86 Z" opacity="0.82" />
+
+    <!-- Secondary overlapping frond closer to center-right -->
+    <path
+      d="M448 -18 C392 42, 336 112, 286 192 C264 228, 248 262, 238 296"
+      stroke="#1D2416"
+      stroke-width="6.5"
+      stroke-linecap="round"
+    />
+    <path d="M402 32 C340 54, 282 88, 226 134 C278 98, 336 68, 396 46 Z" fill="#1D2416" opacity="0.95" />
+    <path d="M378 60 C316 92, 262 134, 212 188 C260 144, 314 106, 372 74 Z" fill="#1D2416" opacity="0.96" />
+    <path d="M354 90 C298 130, 252 178, 212 238 C252 188, 298 144, 348 104 Z" fill="#1D2416" opacity="0.94" />
+    <path d="M330 122 C284 168, 248 220, 222 280 C252 228, 288 180, 326 136 Z" fill="#1D2416" opacity="0.9" />
+    <path d="M308 156 C276 206, 254 258, 244 316 C262 264, 284 214, 308 170 Z" fill="#1D2416" opacity="0.84" />
+
+    <!-- Right-side frond tips -->
+    <path d="M414 22 C446 68, 466 122, 470 182 C454 128, 434 78, 404 34 Z" fill="#2A341F" opacity="0.88" />
+    <path d="M390 52 C424 102, 444 158, 446 218 C432 164, 412 112, 382 64 Z" fill="#2A341F" opacity="0.9" />
+    <path d="M366 84 C398 136, 416 194, 414 252 C402 198, 384 146, 358 96 Z" fill="#2A341F" opacity="0.88" />
+    <path d="M342 118 C370 172, 384 228, 378 286 C370 232, 356 180, 334 130 Z" fill="#2A341F" opacity="0.85" />
+
+    <!-- Delicate golden-olive sun-kissed edge highlights -->
+    <path d="M270 46 C214 60, 158 86, 108 120" stroke="#7A7B4A" stroke-width="1.2" opacity="0.45" />
+    <path d="M378 62 C322 94, 272 134, 226 184" stroke="#8F8A52" stroke-width="1.2" opacity="0.38" />
+  </g>
+</svg>

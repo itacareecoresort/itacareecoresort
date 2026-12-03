@@ -1,0 +1,233 @@
+.section {
+  position: relative;
+  z-index: 15;
+  background-color: var(--color-paper);
+  overflow: clip;
+  padding-top: clamp(3.5rem, 6.5vw, 6.25rem);
+  padding-bottom: clamp(3.5rem, 6.5vw, 6.25rem);
+}
+
+/* Textura contínua de papel artesanal idêntica às seções adjacentes (zero emenda) */
+.paperBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paperNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseLoc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseLoc)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+/* No mobile, o texto vem primeiro; no desktop, foto à esquerda e texto à direita (fluxo em Z) */
+.copyColumn {
+  order: 1;
+  max-width: 30rem;
+}
+
+.mediaColumn {
+  order: 2;
+  position: relative;
+  will-change: transform;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  margin: 0 0 1.45rem;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 7.8vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: #242921;
+  margin: 0 0 1.45rem;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1vw, 0.97rem);
+  font-weight: 400;
+  line-height: 1.76;
+  color: #4a453d;
+  margin: 0 0 2.15rem;
+  max-width: 26.5rem;
+}
+
+.leftCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.85rem;
+  padding-block: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #242921;
+  text-decoration: none;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leftCta:hover {
+  color: var(--color-cocoa);
+}
+
+.ctaArrowPortal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  overflow: hidden;
+  color: var(--color-ochre);
+  transition: color 240ms ease;
+}
+
+.leftCta:hover .ctaArrowPortal {
+  color: var(--color-cocoa);
+}
+
+.leftCtaArrow {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+}
+
+/* Fotografia aérea da Praia de São José — proporção mais generosa no celular (4/3) */
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 3;
+  background-color: #16292d;
+  box-shadow:
+    0 34px 66px -34px rgba(18, 28, 26, 0.36),
+    0 6px 18px -8px rgba(35, 32, 28, 0.12);
+}
+
+.photoParallax {
+  position: absolute;
+  inset: -6% 0 -6% 0;
+  will-change: transform;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photoFrame:hover .photoImg {
+  transform: scale(1.03);
+}
+
+.coastalSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 420ms ease;
+}
+
+.photoFrame:hover .coastalSheen {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .photoFrame {
+    aspect-ratio: 16 / 10.2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headline {
+    font-size: clamp(2.65rem, 4.4vw, 4.35rem);
+  }
+
+  .container {
+    padding-inline: 3rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .mediaColumn {
+    order: 1;
+  }
+
+  .copyColumn {
+    order: 2;
+    max-width: none;
+  }
+
+  .photoFrame {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .mediaColumn,
+  .photoParallax {
+    will-change: auto;
+  }
+}

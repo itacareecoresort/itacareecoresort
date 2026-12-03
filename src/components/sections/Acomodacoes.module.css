@@ -1,0 +1,855 @@
+.section {
+  position: relative;
+  z-index: 16;
+  background-color: var(--color-paper);
+  overflow-x: clip;
+  padding-top: clamp(3rem, 5.5vw, 5.5rem);
+  padding-bottom: clamp(4.25rem, 7.5vw, 6.75rem);
+}
+
+/* =====================================================================
+   FUNDO CONTÍNUO EM PAPEL ARTESANAL + SOMBRAS BOTÂNICAS FEATHERED
+   ===================================================================== */
+.paperBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paperNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseAcom'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseAcom)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.botanicalAtmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.88) 12%,
+    #000 22%,
+    #000 78%,
+    rgba(0, 0, 0, 0.75) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.88) 12%,
+    #000 22%,
+    #000 78%,
+    rgba(0, 0, 0, 0.75) 90%,
+    transparent 100%
+  );
+}
+
+.warmSunWash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 68% 42% at 68% 6%,
+      rgba(28, 43, 32, 0.045) 0%,
+      rgba(143, 106, 72, 0.02) 48%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52% 46% at 88% 58%,
+      rgba(218, 198, 168, 0.28) 0%,
+      transparent 72%
+    );
+}
+
+.palmShadowTopLeft {
+  position: absolute;
+  top: 0.5rem;
+  left: -2.5rem;
+  width: clamp(18rem, 34vw, 35rem);
+  color: rgba(34, 46, 30, 0.115);
+  filter: blur(2.6px);
+  mix-blend-mode: multiply;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+.palmShadowRight {
+  position: absolute;
+  top: 2rem;
+  right: -3rem;
+  width: clamp(16rem, 29vw, 31rem);
+  color: rgba(34, 46, 30, 0.125);
+  filter: blur(3px);
+  mix-blend-mode: multiply;
+  transform-origin: top right;
+  will-change: transform;
+}
+
+.forestWatercolor {
+  position: absolute;
+  left: -2rem;
+  bottom: 1.5rem;
+  width: clamp(19rem, 37vw, 36rem);
+  color: rgba(74, 92, 68, 0.21);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 76% at 24% 72%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.44) 56%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 76% at 24% 72%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.44) 56%,
+    transparent 88%
+  );
+  will-change: transform;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* =====================================================================
+   GRID EDITORIAL ASSIMÉTRICO
+   ===================================================================== */
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.75rem, 5vw, 4.5rem);
+  align-items: stretch;
+}
+
+/* Coluna Esquerda: Cabeçalho + narrativa + CTA */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.leftHeaderBlock {
+  max-width: 24.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-montserrat);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5a503f;
+  margin: 0 0 1.45rem;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 8.2vw, 4.65rem);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.022em;
+  color: #23201c;
+  margin: 0 0 1.45rem;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.headlineMutedWord {
+  color: #6b6e5e;
+}
+
+.headlineItalic {
+  font-style: italic;
+  color: #4c5547;
+}
+
+.leadBody {
+  font-family: var(--font-montserrat);
+  font-size: clamp(0.94rem, 1.04vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #48443c;
+  margin: 0 0 2.1rem;
+  max-width: 21rem;
+}
+
+.editorialCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.85rem;
+  padding-block: 0.35rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #262520;
+  text-decoration: none;
+  transition: color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorialCta:hover {
+  color: var(--color-cocoa);
+}
+
+.ctaArrowPortal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  overflow: hidden;
+  color: #5b5040;
+  transition: color 260ms ease;
+}
+
+.editorialCta:hover .ctaArrowPortal,
+.detailLinkBtn:hover .ctaArrowPortal {
+  color: var(--color-cocoa);
+}
+
+/* =====================================================================
+   COLUNA DIREITA: DUAS SUÍTES EMPILHADAS COM RESPIRO LIMPO
+   ===================================================================== */
+.suitesStack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.4vw, 3.85rem);
+}
+
+.suiteRowWrap {
+  position: relative;
+}
+
+.suiteRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 2.6vw, 2.4rem);
+  align-items: center;
+}
+
+/* Moldura fotográfica limpa — sem textos nem badges, apenas setinhas sutis */
+.photoStageOuter {
+  position: relative;
+}
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+  background-color: #202821;
+  box-shadow:
+    0 24px 48px -28px rgba(24, 22, 18, 0.3),
+    0 4px 14px -6px rgba(35, 32, 28, 0.1);
+  cursor: pointer;
+  touch-action: pan-y;
+  transition:
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photoFrame:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 30px 58px -26px rgba(21, 30, 22, 0.38),
+    0 6px 18px -8px rgba(35, 32, 28, 0.14);
+}
+
+.photoWindowParallax {
+  position: absolute;
+  inset: -4.5% 0 -4.5% 0;
+  will-change: transform;
+}
+
+.photoSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: clip-path, transform, opacity;
+}
+
+.photoScaleInner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photoFrame:hover .photoImg {
+  transform: scale(1.03);
+}
+
+.sunbeamOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 400ms ease;
+}
+
+.photoFrame:hover .sunbeamOverlay {
+  opacity: 1;
+}
+
+/* Apenas as duas setinhas minimalistas no canto inferior direito */
+.photoArrowsWrap {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.photoMiniBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(20, 28, 22, 0.54);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f6f1e9;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.photoMiniBtn:hover {
+  background-color: rgba(20, 28, 22, 0.82);
+  transform: scale(1.06);
+}
+
+.photoMiniBtn:active {
+  transform: scale(0.94);
+}
+
+/* Coluna de informações da suíte (direita de cada foto) */
+.suiteInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.suiteTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+}
+
+.suiteTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.35vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: #23201c;
+  margin: 0;
+}
+
+.suiteIndexTag {
+  font-family: var(--font-montserrat);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(143, 106, 72, 0.75);
+}
+
+.specsInline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin-bottom: 0.95rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.84rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #555046;
+}
+
+.specChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.specIcon {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: #826949;
+  flex-shrink: 0;
+}
+
+.specDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: rgba(143, 106, 72, 0.55);
+}
+
+.suiteDescription {
+  font-family: var(--font-montserrat);
+  font-size: clamp(0.85rem, 0.92vw, 0.91rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #4d473e;
+  margin: 0 0 1.35rem;
+}
+
+.detailLinkBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.7rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-montserrat);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #24231e;
+  cursor: pointer;
+  transition: color 240ms ease;
+}
+
+.detailLinkBtn:hover {
+  color: var(--color-cocoa);
+}
+
+/* =====================================================================
+   POP-UP MINIMALISTA CENTRALIZADO NA TELA (VIA PORTAL, SEM BORDA)
+   ===================================================================== */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background-color: rgba(14, 21, 16, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.modalSheet {
+  position: relative;
+  width: 100%;
+  max-width: 62rem;
+  max-height: min(90dvh, 44rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  border: 0;
+  background-color: var(--color-paper);
+  box-shadow: 0 40px 90px -24px rgba(8, 14, 10, 0.55);
+}
+
+.modalGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(243, 236, 225, 0.86);
+  color: #23201c;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modalCloseBtn:hover {
+  background-color: rgba(35, 32, 28, 0.14);
+  color: #1c2b20;
+  transform: rotate(90deg);
+}
+
+.modalGrid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Galeria sobre o mesmo papel artesanal — zero divisória brusca */
+.modalGalleryPane {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+
+.modalMainViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #1a211c;
+}
+
+.modalPhotoImgLandscape {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.modalPhotoImgPortrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background-color: #1a211c;
+}
+
+.modalCaptionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.modalCaptionText {
+  font-family: var(--font-montserrat);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #575047;
+  margin: 0;
+}
+
+.modalCounterGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.modalStepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  color: #575047;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.modalStepBtn:hover {
+  background-color: rgba(35, 32, 28, 0.08);
+  color: #23201c;
+}
+
+.modalCaptionCount {
+  font-family: var(--font-montserrat);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: #7c6648;
+  white-space: nowrap;
+}
+
+.modalThumbStrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.modalThumbBtn {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background-color: #1a211c;
+  opacity: 0.52;
+  cursor: pointer;
+  transition: opacity 220ms ease;
+}
+
+.modalThumbBtn:hover {
+  opacity: 0.85;
+}
+
+.modalThumbBtnActive {
+  opacity: 1;
+}
+
+.modalThumbActiveRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 2px #8f6a48;
+  pointer-events: none;
+}
+
+.modalThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ficha minimalista — sem ícones, sem linhas divisórias, foco total no essencial */
+.modalDetailsPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.5rem 1.5rem 1.85rem;
+}
+
+.modalEyebrow {
+  font-family: var(--font-montserrat);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  margin: 0 0 0.55rem;
+}
+
+.modalTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: #23201c;
+  margin: 0 0 1rem;
+}
+
+.modalDescription {
+  font-family: var(--font-montserrat);
+  font-size: 0.89rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: #4d473e;
+  margin: 0 0 1.5rem;
+}
+
+.modalSpecList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.modalSpecItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.modalSpecTerm {
+  font-family: var(--font-montserrat);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f6a48;
+}
+
+.modalSpecDesc {
+  font-family: var(--font-montserrat);
+  font-size: 0.88rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #23201c;
+  margin: 0;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+}
+
+.modalReserveBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem 1.85rem;
+  border-radius: 9999px;
+  background-color: var(--color-cocoa);
+  color: var(--color-cream);
+  font-family: var(--font-montserrat);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    background-color 240ms ease,
+    transform 240ms ease;
+}
+
+.modalReserveBtn:hover {
+  background-color: var(--color-cocoa-hover);
+  transform: translateY(-1px);
+}
+
+/* =====================================================================
+   RESPONSIVIDADE
+   ===================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .photoFrame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .modalReserveBtn {
+    width: auto;
+  }
+
+  .modalGalleryPane {
+    padding: 1.75rem 1.75rem 0.75rem;
+  }
+
+  .modalDetailsPane {
+    padding: 1.75rem 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .suiteRow {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 2.8vw, 2.65rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .headline {
+    font-size: clamp(3rem, 4.75vw, 4.65rem);
+    margin-bottom: 1.65rem;
+  }
+
+  .photoMiniBtn {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .container {
+    padding-inline: 3rem;
+  }
+
+  .mainGrid {
+    grid-template-columns: minmax(0, 3.65fr) minmax(0, 8.35fr);
+    gap: clamp(2.5rem, 4vw, 4.25rem);
+  }
+
+  .leftColumn {
+    padding-block: 1rem;
+  }
+
+  .suiteRow {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .modalGrid {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .modalSheet {
+    overflow: hidden;
+  }
+
+  .modalGalleryPane {
+    padding: 2rem 0.75rem 2rem 2rem;
+  }
+
+  .modalDetailsPane {
+    padding: 2.5rem 2.5rem 2.25rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .palmShadowTopLeft,
+  .palmShadowRight,
+  .forestWatercolor,
+  .photoWindowParallax,
+  .photoSlide,
+  .photoScaleInner {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,366 @@
+.hero {
+  position: relative;
+  z-index: 10;
+  min-height: calc(100svh + 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #e2d4be;
+  overflow: hidden;
+}
+
+/* Mídia fotográfica ocupando o lado direito/fundo com color grading quente editorial */
+.mediaLayer {
+  position: absolute;
+  inset: -4% 0 -8% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mediaParallax {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.mediaKenBurns {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.mediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% center;
+  filter: saturate(0.86) contrast(1.02);
+}
+
+.mediaVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  opacity: 0;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: contrast(1.03) saturate(1.02);
+}
+
+.mediaVideoReady {
+  opacity: 1;
+}
+
+/* Véu superior sutil para leitura nítida da navbar sobre a cobertura tropical à direita */
+.topNavScrim {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 9.5rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 13, 9, 0.58) 0%,
+    rgba(16, 13, 9, 0.24) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Brilho dourado atmosférico suave no horizonte da praia */
+.ambientGlow {
+  position: absolute;
+  right: -4%;
+  top: 24%;
+  width: min(46vw, 38rem);
+  height: min(46vw, 38rem);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 186, 114, 0.16) 0%,
+    rgba(153, 124, 67, 0.05) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Camada de pergaminho artesanal com degradê ultra-suave da esquerda para a direita */
+.parchmentLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #dfd1bb 0%,
+    #e5d9c6 48%,
+    #ece1cf 100%
+  );
+  /* Mobile: degradê vertical suave do pergaminho no topo até a praia abaixo */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.9) 65%,
+    rgba(0, 0, 0, 0.5) 78%,
+    rgba(0, 0, 0, 0.14) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 54%,
+    rgba(0, 0, 0, 0.9) 65%,
+    rgba(0, 0, 0, 0.5) 78%,
+    rgba(0, 0, 0, 0.14) 90%,
+    transparent 100%
+  );
+}
+
+.parchmentNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='parchmentGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23parchmentGrain)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.parchmentGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+/* Degradê atmosférico complementar da esquerda para a direita suavizando toda a passagem pergaminho → praia */
+.smoothHorizontalVeil {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(227, 214, 194, 0.96) 0%,
+    rgba(230, 218, 199, 0.88) 26%,
+    rgba(232, 221, 203, 0.64) 36%,
+    rgba(232, 221, 203, 0.32) 45%,
+    rgba(232, 221, 203, 0.1) 54%,
+    transparent 65%
+  );
+}
+
+/* Folhas de coqueiro no topo centro-esquerdo cruzando o degradê com balanço sutil da brisa */
+.palmCanopyWrap {
+  display: none;
+  position: absolute;
+  top: -1.5rem;
+  left: 20%;
+  width: clamp(20rem, 34vw, 35rem);
+  z-index: 16;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 72% 4%;
+  will-change: transform;
+}
+
+.palmCanopySvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(18, 16, 10, 0.24));
+}
+
+/* Folhagem tropical em primeiro plano desfocado (profundidade cinematográfica na base centro-esquerda) */
+.foregroundFoliageWrap {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  left: 26%;
+  width: clamp(16rem, 26vw, 27rem);
+  z-index: 22;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.foregroundFoliageSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: blur(2.6px) drop-shadow(0 12px 20px rgba(14, 16, 10, 0.34));
+  opacity: 0.92;
+}
+
+/* Palco 100svh: no mobile/tablet, texto confortável no pergaminho superior e vídeo respirando abaixo */
+.viewportStage {
+  position: relative;
+  z-index: 20;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(7rem, 15svh, 9.5rem) 1.25rem clamp(11.5rem, 26svh, 17rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.contentWrap {
+  max-width: 31rem;
+  padding-block: 0.75rem;
+  will-change: transform, opacity;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 8.6vw, 4.85rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: #211e19;
+  margin: 0 0 1.4rem;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.06vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #363028;
+  margin: 0 0 2.1rem;
+  max-width: 24.5rem;
+}
+
+.ctaRow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ctaLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.85rem;
+  padding-block: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: #211e19;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.ctaLink:hover {
+  color: var(--color-cocoa);
+}
+
+.ctaArrowPortal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  overflow: hidden;
+  color: #3b342b;
+  transition: color 0.3s ease;
+}
+
+.ctaLink:hover .ctaArrowPortal {
+  color: var(--color-cocoa);
+}
+
+.ctaArrow {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .viewportStage {
+    padding: clamp(8.5rem, 16svh, 11rem) 2rem clamp(13rem, 28svh, 18rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Degradê suave e contínuo da esquerda para a direita */
+  .parchmentLayer {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 24%,
+      rgba(0, 0, 0, 0.94) 31%,
+      rgba(0, 0, 0, 0.72) 39%,
+      rgba(0, 0, 0, 0.36) 47%,
+      rgba(0, 0, 0, 0.1) 56%,
+      transparent 66%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 24%,
+      rgba(0, 0, 0, 0.94) 31%,
+      rgba(0, 0, 0, 0.72) 39%,
+      rgba(0, 0, 0, 0.36) 47%,
+      rgba(0, 0, 0, 0.1) 56%,
+      transparent 66%
+    );
+  }
+
+  .smoothHorizontalVeil {
+    display: block;
+  }
+
+  .palmCanopyWrap {
+    display: block;
+  }
+
+  .foregroundFoliageWrap {
+    display: block;
+  }
+
+  .viewportStage {
+    justify-content: center;
+    padding: 8.5rem 3rem 3.5rem;
+  }
+
+  .headline {
+    font-size: clamp(3rem, 4.95vw, 4.85rem);
+    margin-bottom: 1.65rem;
+  }
+
+  .contentWrap {
+    padding-left: clamp(2.5rem, 5.2vw, 5.5rem);
+    max-width: 39rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaParallax,
+  .mediaKenBurns,
+  .palmCanopyWrap,
+  .foregroundFoliageWrap,
+  .contentWrap,
+  .lineInner {
+    will-change: auto;
+  }
+}

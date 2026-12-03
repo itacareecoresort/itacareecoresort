@@ -1,0 +1,33 @@
+# robots.txt — Itacaré Eco Resort
+# Indexação aberta para buscadores e mecanismos generativos de IA
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://www.itacareecoresort.com.br/sitemap.xml
+# Contexto estruturado para modelos de linguagem (LLMs):
+# https://www.itacareecoresort.com.br/llms.txt

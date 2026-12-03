@@ -1,0 +1,400 @@
+.header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Superfície botânica musgo-oliva translúcida dirigida continuamente pelo scroll */
+.scrolledBackdrop {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    95deg,
+    rgba(42, 49, 32, 0.9) 0%,
+    rgba(56, 63, 41, 0.86) 34%,
+    rgba(47, 55, 36, 0.88) 68%,
+    rgba(39, 47, 30, 0.92) 100%
+  );
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border-bottom: 1px solid rgba(246, 241, 233, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(246, 241, 233, 0.18),
+    0 14px 38px -14px rgba(14, 19, 11, 0.52);
+  will-change: opacity, transform;
+}
+
+/* Luz orgânica difusa simulando folhagem sob sol filtrado */
+.organicLightMottle {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 34% 120% at 16% 50%,
+      rgba(120, 128, 86, 0.22) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 28% 130% at 52% 20%,
+      rgba(138, 144, 96, 0.16) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36% 120% at 86% 65%,
+      rgba(112, 124, 78, 0.2) 0%,
+      transparent 72%
+    );
+}
+
+/* Aura solar suave acompanhando o ponteiro pela superfície botânica */
+.pointerSunAura {
+  position: absolute;
+  top: -35%;
+  left: 0;
+  width: 26rem;
+  height: 170%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(236, 202, 134, 0.16) 0%,
+    rgba(190, 162, 102, 0.06) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Camada das folhas de coqueiro animadas dentro da navbar */
+.palmFrondsLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.palmFrondPrimary {
+  position: absolute;
+  right: 4%;
+  top: -42%;
+  width: clamp(22rem, 38vw, 38rem);
+  height: auto;
+  transform-origin: 85% 22%;
+  will-change: transform, opacity;
+}
+
+.palmFrondSecondary {
+  position: absolute;
+  right: -2%;
+  bottom: -48%;
+  width: clamp(18rem, 30vw, 30rem);
+  height: auto;
+  transform-origin: 92% 78%;
+  will-change: transform, opacity;
+}
+
+.topHairline {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(246, 241, 233, 0.28) 45%,
+    rgba(232, 192, 122, 0.3) 70%,
+    transparent 100%
+  );
+}
+
+/* Fio dourado delicado de progresso de leitura na base da navbar */
+.scrollProgressTrack {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scrollProgressBar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(153, 124, 67, 0.35) 0%,
+    rgba(232, 185, 110, 0.85) 65%,
+    #f5d598 100%
+  );
+  will-change: transform;
+}
+
+/* Inner container da navbar: 3 colunas no mobile (logo centralizada no meio) */
+.innerBar {
+  position: relative;
+  z-index: 10;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileLeftSlot {
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+.logoAnchor {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.rightActionsSlot {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.navList {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.36);
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navLinkLabel {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+/* Halo suave translúcido que acompanha o link focado/hover com mola */
+.navHoverHalo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(246, 241, 233, 0.11) 0%,
+    rgba(246, 241, 233, 0.03) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Indicador dourado afilado com brilho sutil */
+.goldenUnderline {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -2px;
+  z-index: 2;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 185, 110, 0.88) 22%,
+    #f5d28e 50%,
+    rgba(232, 185, 110, 0.88) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 11px rgba(235, 186, 108, 0.68);
+  pointer-events: none;
+}
+
+/* =====================================================================
+   DROPDOWN EDITORIAL DE EXPERIÊNCIAS (2 colunas limpas em vidro botânico)
+   ===================================================================== */
+.dropdownHost {
+  position: relative;
+}
+
+.dropdownTriggerGroup {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdownPanel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(35rem, 86vw);
+  max-height: calc(100dvh - 7.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(237, 213, 163, 0.32) transparent;
+  padding: 1.25rem 1.35rem 1rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(24, 34, 24, 0.96) 0%,
+    rgba(32, 42, 30, 0.95) 100%
+  );
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(237, 213, 163, 0.16);
+  box-shadow:
+    0 28px 64px -20px rgba(8, 14, 9, 0.72),
+    inset 0 1px 0 rgba(246, 241, 233, 0.12);
+  z-index: 60;
+}
+
+.dropdownGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.15rem;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  padding: 0.58rem 0.78rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(246, 241, 233, 0.84);
+  text-decoration: none;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dropdownItem:hover {
+  background-color: rgba(243, 236, 225, 0.09);
+  color: #f6f1e9;
+  transform: translateX(3px);
+}
+
+.dropdownItemActive {
+  background-color: rgba(153, 124, 67, 0.22);
+  color: #f3d79e;
+  font-weight: 500;
+}
+
+.dropdownFooter {
+  margin-top: 0.9rem;
+  padding-top: 0.78rem;
+  border-top: 1px solid rgba(246, 241, 233, 0.1);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dropdownAllLink {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #edd5a3;
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  transition: color 220ms ease;
+}
+
+.dropdownAllLink:hover {
+  color: #f6f1e9;
+}
+
+.mobileMenuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .innerBar {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .innerBar {
+    padding-inline: 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .mobileLeftSlot {
+    display: none;
+  }
+
+  .logoAnchor {
+    transform-origin: left center;
+  }
+
+  .navList {
+    display: flex;
+    gap: 1.35rem;
+  }
+
+  .mobileMenuBtn {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .navList {
+    gap: 1.9rem;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolledBackdrop,
+  .pointerSunAura,
+  .palmFrondPrimary,
+  .palmFrondSecondary,
+  .scrollProgressBar,
+  .logoAnchor {
+    will-change: auto;
+  }
+}

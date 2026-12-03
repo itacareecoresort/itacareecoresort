@@ -1,0 +1,460 @@
+.section {
+  position: relative;
+  z-index: 20;
+  margin-top: -48px;
+  background-color: transparent;
+  overflow: clip;
+}
+
+/* Sombra física projetada pela borda de papel artesanal rasgado sobre o Hero */
+.paperShadowWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 -8px 18px rgba(15, 11, 7, 0.3));
+}
+
+.backgroundLayer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-paper);
+  overflow: hidden;
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,34 L18,30 L34,35 L52,27 L71,32 L89,24 L106,29 L126,22 L145,28 L164,21 L182,26 L203,31 L222,25 L241,29 L260,23 L278,19 L298,25 L317,22 L338,28 L356,33 L376,27 L395,31 L416,24 L436,20 L455,26 L474,23 L494,29 L513,25 L534,18 L554,24 L573,21 L593,27 L614,32 L633,26 L652,29 L673,22 L693,17 L712,23 L731,20 L752,26 L771,31 L792,25 L811,29 L830,23 L851,18 L871,24 L890,21 L911,28 L930,33 L950,27 L969,30 L990,23 L1009,19 L1029,25 L1048,22 L1069,28 L1088,24 L1109,18 L1128,23 L1148,20 L1168,26 L1188,31 L1208,26 L1228,30 L1248,24 L1268,19 L1288,25 L1308,22 L1328,28 L1348,32 L1368,27 L1388,31 L1408,25 L1426,29 L1440,26 L1440,64 L0,64 Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,34 L18,30 L34,35 L52,27 L71,32 L89,24 L106,29 L126,22 L145,28 L164,21 L182,26 L203,31 L222,25 L241,29 L260,23 L278,19 L298,25 L317,22 L338,28 L356,33 L376,27 L395,31 L416,24 L436,20 L455,26 L474,23 L494,29 L513,25 L534,18 L554,24 L573,21 L593,27 L614,32 L633,26 L652,29 L673,22 L693,17 L712,23 L731,20 L752,26 L771,31 L792,25 L811,29 L830,23 L851,18 L871,24 L890,21 L911,28 L930,33 L950,27 L969,30 L990,23 L1009,19 L1029,25 L1048,22 L1069,28 L1088,24 L1109,18 L1128,23 L1148,20 L1168,26 L1188,31 L1208,26 L1228,30 L1248,24 L1268,19 L1288,25 L1308,22 L1328,28 L1348,32 L1368,27 L1388,31 L1408,25 L1426,29 L1440,26 L1440,64 L0,64 Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  -webkit-mask-position: top center, 0 62px;
+  mask-position: top center, 0 62px;
+  -webkit-mask-size: 100% 64px, 100% calc(100% - 62px);
+  mask-size: 100% 64px, 100% calc(100% - 62px);
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+.deckledFiberUnderlay {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background-color: #e6dac7;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,38 L22,32 L42,36 L64,28 L86,33 L108,25 L132,30 L156,24 L180,29 L204,22 L228,27 L254,31 L278,24 L302,28 L328,21 L354,27 L378,32 L404,26 L428,29 L454,22 L478,26 L504,20 L530,25 L556,30 L582,24 L608,28 L634,21 L660,26 L686,19 L712,25 L738,29 L764,23 L790,28 L816,22 L842,26 L868,20 L894,25 L920,31 L946,25 L972,29 L998,22 L1024,27 L1050,21 L1076,26 L1102,20 L1128,25 L1154,30 L1180,25 L1206,29 L1232,23 L1258,28 L1284,21 L1310,27 L1336,31 L1362,26 L1388,30 L1414,24 L1440,28 L1440,64 L0,64 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,38 L22,32 L42,36 L64,28 L86,33 L108,25 L132,30 L156,24 L180,29 L204,22 L228,27 L254,31 L278,24 L302,28 L328,21 L354,27 L378,32 L404,26 L428,29 L454,22 L478,26 L504,20 L530,25 L556,30 L582,24 L608,28 L634,21 L660,26 L686,19 L712,25 L738,29 L764,23 L790,28 L816,22 L842,26 L868,20 L894,25 L920,31 L946,25 L972,29 L998,22 L1024,27 L1050,21 L1076,26 L1102,20 L1128,25 L1154,30 L1180,25 L1206,29 L1232,23 L1258,28 L1284,21 L1310,27 L1336,31 L1362,26 L1388,30 L1414,24 L1440,28 L1440,64 L0,64 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 64px;
+  mask-size: 100% 64px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.paperNoise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoiseNH'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoiseNH)' opacity='0.9'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.paperOverlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.warmVignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 14% 20%,
+    rgba(222, 204, 178, 0.34) 0%,
+    rgba(243, 236, 225, 0) 52%
+  );
+}
+
+/* =====================================================================
+   PALCO FULL-BLEED EM CURVA S ORGÂNICA (FIEL À REFERÊNCIA)
+   ===================================================================== */
+.stageSurface {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 3.5rem;
+}
+
+/* Camadas de arcos translúcidos em velino areia-dourada (visíveis no desktop acompanhando a curva S) */
+.vellumArcsLayer {
+  display: none;
+}
+
+/* Fotografia da varanda (mobile: arco suave no topo; desktop: curva S sangrando à direita) */
+.mediaStage {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+}
+
+.mediaCurveMask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,64 C260,0 740,120 1000,34 L1000,960 C720,1000 280,930 0,986 Z'/%3E%3C/svg%3E");
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,64 C260,0 740,120 1000,34 L1000,960 C720,1000 280,930 0,986 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.photoParallax {
+  position: absolute;
+  inset: -5% 0 -5% 0;
+  will-change: transform;
+}
+
+.photoZoomWrap {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.03) saturate(1.02);
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mediaStage:hover .photoImg {
+  transform: scale(1.025);
+}
+
+.twilightSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 420ms ease;
+}
+
+.mediaStage:hover .twilightSheen {
+  opacity: 1;
+}
+
+/* Suavização quente na borda esquerda da curva no desktop para legibilidade do título que cruza a linha */
+.curveReadabilityFeather {
+  display: none;
+}
+
+/* Folhagem tropical desfocada no canto inferior esquerdo */
+.foregroundLeafWrap {
+  display: none;
+}
+
+/* Coluna editorial esquerda */
+.contentContainer {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+.copyColumn {
+  max-width: 34rem;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #4f493e;
+  margin: 0 0 1.35rem;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 8vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #1f251d;
+  margin: 0 0 1.5rem;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.headlineItalic {
+  font-style: italic;
+  color: #242b21;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 0.98vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.78;
+  color: #464139;
+  margin: 0 0 2.15rem;
+  max-width: 24.5rem;
+}
+
+.ctaWrapper {
+  display: inline-block;
+}
+
+/* Botão limpo sem linha: Montserrat caixa alta espaçada + seta com portal cinético */
+.ctaLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 1.35rem;
+  padding-block: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #23201c;
+  text-decoration: none;
+  transition: color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ctaLink:hover {
+  color: var(--color-cocoa);
+}
+
+.ctaArrowPortal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  overflow: hidden;
+  color: #3d362d;
+  transition: color 260ms ease;
+}
+
+.ctaLink:hover .ctaArrowPortal {
+  color: var(--color-cocoa);
+}
+
+.ctaArrow {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .contentContainer {
+    padding: 3.25rem 2rem 2.5rem;
+  }
+
+  .mediaStage {
+    aspect-ratio: 16 / 9.5;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headline {
+    font-size: clamp(2.65rem, 3.85vw, 4.35rem);
+    margin-bottom: 1.75rem;
+  }
+
+  .stageSurface {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: clamp(44rem, 56vw, 56rem);
+    padding-top: 3rem;
+    padding-bottom: 1rem;
+  }
+
+  .contentContainer {
+    padding: clamp(5rem, 7vw, 7.5rem) 3rem clamp(5.5rem, 7.5vw, 8rem)
+      clamp(3rem, 4.5vw, 5.5rem);
+    pointer-events: none;
+  }
+
+  .copyColumn {
+    width: 41%;
+    max-width: 31rem;
+    pointer-events: auto;
+  }
+
+  /* Fotografia full-bleed na direita (54% da largura) com recorte escultural em curva S sem invadir o título */
+  .mediaStage {
+    position: absolute;
+    top: 2.25rem;
+    right: 0;
+    bottom: 0;
+    width: 54%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  /* Máscara composta: recorte curvo S à esquerda + dissolução atmosférica suave na base (zero linha dura com Localização) */
+  .mediaCurveMask {
+    -webkit-mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M132,0 L1000,0 L1000,1000 L72,1000 C118,912 146,826 146,728 C146,612 94,504 52,392 C16,294 20,174 84,66 C98,42 114,20 132,0 Z'/%3E%3C/svg%3E"),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 4%,
+        #000 8%,
+        #000 91%,
+        rgba(0, 0, 0, 0.72) 96%,
+        transparent 100%
+      );
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M132,0 L1000,0 L1000,1000 L72,1000 C118,912 146,826 146,728 C146,612 94,504 52,392 C16,294 20,174 84,66 C98,42 114,20 132,0 Z'/%3E%3C/svg%3E"),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 4%,
+        #000 8%,
+        #000 91%,
+        rgba(0, 0, 0, 0.72) 96%,
+        transparent 100%
+      );
+    -webkit-mask-size: 100% 100%, 100% 100%;
+    mask-size: 100% 100%, 100% 100%;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  /* Véu orgânico muito sutil só na borda da curva onde o título beija a imagem */
+  .curveReadabilityFeather {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 18%;
+    z-index: 7;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(243, 236, 225, 0.56) 0%,
+      rgba(243, 236, 225, 0.22) 46%,
+      rgba(243, 236, 225, 0) 100%
+    );
+  }
+
+  /* Arcos translúcidos de velino areia-dourada no topo e na base da curva S */
+  .vellumArcsLayer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .vellumArcTop {
+    position: absolute;
+    top: -4%;
+    left: 41.5%;
+    width: clamp(12rem, 16vw, 17rem);
+    height: clamp(18rem, 26vw, 28rem);
+    border-radius: 52% 48% 58% 42% / 44% 52% 48% 56%;
+    background: radial-gradient(
+      ellipse at 36% 42%,
+      rgba(202, 184, 148, 0.5) 0%,
+      rgba(216, 200, 168, 0.34) 55%,
+      rgba(243, 236, 225, 0) 86%
+    );
+    will-change: transform;
+  }
+
+  .vellumArcBottom {
+    position: absolute;
+    bottom: -10%;
+    left: 37%;
+    width: clamp(15rem, 21vw, 22rem);
+    height: clamp(13rem, 18vw, 19rem);
+    border-radius: 62% 38% 45% 55% / 58% 50% 50% 42%;
+    background: radial-gradient(
+      ellipse at 54% 48%,
+      rgba(206, 189, 154, 0.48) 0%,
+      rgba(220, 205, 174, 0.3) 56%,
+      rgba(243, 236, 225, 0) 88%
+    );
+    will-change: transform;
+  }
+
+  /* Folhagem tropical desfocada no canto inferior esquerdo */
+  .foregroundLeafWrap {
+    display: block;
+    position: absolute;
+    left: -1.25rem;
+    bottom: -1rem;
+    z-index: 30;
+    width: clamp(13rem, 20vw, 21rem);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .foregroundLeafMotion {
+    transform-origin: bottom left;
+  }
+
+  .foregroundLeafSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: blur(2.2px) drop-shadow(0 10px 18px rgba(18, 22, 12, 0.18));
+    opacity: 0.9;
+  }
+}
+
+@media (min-width: 1440px) {
+  .contentContainer {
+    padding-left: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner,
+  .photoParallax,
+  .photoZoomWrap,
+  .vellumArcTop,
+  .vellumArcBottom,
+  .foregroundLeafWrap {
+    will-change: auto;
+  }
+}
