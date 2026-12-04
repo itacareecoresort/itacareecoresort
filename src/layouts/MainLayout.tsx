@@ -7,6 +7,7 @@ import { Outlet, useLocation } from 'react-router';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { BrandPreloader } from '../components/ui/BrandPreloader';
+import { WhatsAppFloat } from '../components/ui/WhatsAppFloat';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,6 +69,7 @@ export function MainLayout() {
             <Outlet />
           </main>
           <Footer />
+          <WhatsAppFloat />
         </div>
       </ReactLenis>
     </MotionConfig>

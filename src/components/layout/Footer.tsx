@@ -210,6 +210,24 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Faixa de Créditos */}
+        <div className="border-t border-white/10 py-5 pr-16 flex items-center justify-center sm:justify-between flex-wrap gap-2 text-[12px] text-cream/55">
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} Itacaré Eco Resort. Todos os direitos reservados.
+          </p>
+          <a
+            href="https://www.criade.art.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-center sm:text-right text-cream/65 hover:text-[#F0D39A] transition-colors duration-250"
+          >
+            Criado e desenvolvido por{' '}
+            <span className="text-[#EDD5A3] font-medium">
+              Criade Comunicação e Design
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
