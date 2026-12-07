@@ -12,7 +12,6 @@ import { Link } from 'react-router';
 import expPraia from '../../assets/images/exp-praia.webp?format=webp&w=400;640;900&as=picture';
 import expCachoeira from '../../assets/images/exp-cachoeira.webp?format=webp&w=400;640;900&as=picture';
 import expSurf from '../../assets/images/exp-surf.webp?format=webp&w=400;640;900&as=picture';
-import expBarco from '../../assets/images/exp-barco.webp?format=webp&w=400;640;900&as=picture';
 import paperGrain from '../../assets/graphics/paper-grain.webp';
 import { HOME_CONTENT, type ExperienceItem } from '../../data/home';
 import type { ImagetoolsPicture } from '../../types/media';
@@ -23,7 +22,6 @@ const EXPERIENCE_PICTURES: Record<ExperienceItem['imageKey'], ImagetoolsPicture>
   praia: expPraia,
   cachoeira: expCachoeira,
   surf: expSurf,
-  barco: expBarco,
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -38,44 +36,48 @@ function ExperienceCard({
   return (
     <Link
       to="/experiencias"
-      className="group relative block aspect-[2/3] rounded-[12px] overflow-hidden bg-forest-deep/10 shadow-[0_22px_44px_-26px_rgba(35,32,28,0.34)]"
+      className="group relative block aspect-[2/3] rounded-[12px] overflow-hidden bg-forest-deep/10 shadow-[0_22px_44px_-26px_rgba(35,32,28,0.34)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:-translate-y-1.5 lg:hover:shadow-[0_30px_56px_-22px_rgba(21,34,25,0.42)]"
     >
       <ResponsiveImage
         picture={EXPERIENCE_PICTURES[card.imageKey]}
         alt={card.alt}
-        sizes={mobile ? '78vw' : '(max-width: 1280px) 22vw, 280px'}
+        sizes={mobile ? '78vw' : '(max-width: 1280px) 28vw, 340px'}
         className="block w-full h-full"
-        imgClassName="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+        imgClassName="w-full h-full object-cover will-change-transform transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
       />
 
       {/* Gradiente sutil de leitura */}
       <div
         aria-hidden="true"
-        className={`absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/30 to-transparent transition-opacity duration-500 ${
+        className={`absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/28 to-transparent transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobile ? 'opacity-95' : 'opacity-65 group-hover:opacity-100'
         }`}
       />
 
       {/* Legenda editorial discreta */}
       <div
-        className={`absolute inset-x-0 bottom-0 p-4 sm:p-5 text-cream transition-[transform,opacity] duration-500 ease-out ${
+        className={`absolute inset-x-0 bottom-0 p-5 sm:p-6 text-cream transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobile
             ? 'translate-y-0 opacity-100'
-            : 'translate-y-1.5 opacity-90 group-hover:translate-y-0 group-hover:opacity-100'
+            : 'translate-y-1 opacity-92 group-hover:translate-y-0 group-hover:opacity-100'
         }`}
       >
-        <h3 className="font-serif text-[1.3rem] leading-tight text-cream">
+        <h3 className="font-serif text-[1.35rem] sm:text-[1.45rem] leading-tight text-cream">
           {card.title}
         </h3>
-        <p
-          className={`font-sans text-[12px] text-cream/85 mt-1.5 leading-snug transition-[opacity,max-height] duration-500 ${
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             mobile
-              ? 'opacity-90'
-              : 'opacity-0 max-h-0 overflow-hidden group-hover:opacity-95 group-hover:max-h-12'
+              ? 'grid-rows-[1fr] opacity-90'
+              : 'grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-95'
           }`}
         >
-          {card.subtitle}
-        </p>
+          <div className="overflow-hidden">
+            <p className="font-sans text-[12.5px] text-cream/88 pt-1.5 leading-snug">
+              {card.subtitle}
+            </p>
+          </div>
+        </div>
       </div>
     </Link>
   );
@@ -169,10 +171,10 @@ export function Experiencias() {
             </EditorialLink>
           </motion.div>
 
-          {/* Coluna Direita: Grid 4 colunas com onda orgânica no Desktop + Embla Carousel no Mobile/Tablet */}
+          {/* Coluna Direita: Grid 3 colunas com onda orgânica no Desktop + Embla Carousel no Mobile/Tablet */}
           <div className="lg:col-span-9">
             {/* Desktop Grid */}
-            <div className="hidden lg:grid lg:grid-cols-4 gap-4 xl:gap-5">
+            <div className="hidden lg:grid lg:grid-cols-3 gap-5 xl:gap-6">
               {experiencias.cards.map((card, idx) => (
                 <motion.div
                   key={card.id}

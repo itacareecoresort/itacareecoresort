@@ -251,7 +251,7 @@
   top: calc(100% + 14px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(35rem, 86vw);
+  width: min(40rem, 90vw);
   max-height: calc(100dvh - 7.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -275,8 +275,9 @@
 
 .dropdownGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 1.15rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 0.25rem 1rem;
 }
 
 .dropdownItem {
@@ -288,6 +289,7 @@
   font-size: 13.5px;
   font-weight: 400;
   line-height: 1.35;
+  white-space: nowrap;
   color: rgba(246, 241, 233, 0.84);
   text-decoration: none;
   transition:

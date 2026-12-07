@@ -38,7 +38,7 @@ export interface ExperienceItem {
   title: string;
   subtitle: string;
   alt: string;
-  imageKey: 'praia' | 'cachoeira' | 'surf' | 'barco';
+  imageKey: 'praia' | 'cachoeira' | 'surf';
 }
 
 export type InternalPageSlug =
@@ -297,13 +297,6 @@ export const HOME_CONTENT = {
         subtitle: 'Ondas consistentes ao pôr do sol baiano',
         alt: 'Silhueta de surfista caminhando na beira do mar ao pôr do sol em Itacaré',
         imageKey: 'surf',
-      },
-      {
-        id: 'passeios-barco',
-        title: 'Passeios de Barco',
-        subtitle: 'Navegação tranquila pelo Rio de Contas',
-        alt: 'Barco tradicional de madeira navegando por rio cercado de manguezal e mata nativa',
-        imageKey: 'barco',
       },
     ] satisfies ExperienceItem[],
   },
